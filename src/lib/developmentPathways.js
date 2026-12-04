@@ -46,14 +46,19 @@ export const DEVELOPMENT_PATHWAYS = [
       {
         tier: 2,
         label: "Connect skills",
-        programIds: ["complete-hooper", "lockdown-defender", "own-the-glass"],
+        /* `think-the-game` is the basketball IQ program (2026-12-04). It sits in BOTH tier 2 and
+           tier 3 of this pathway and nowhere else, because IQ is the one thing every archetype
+           needs and none of them specialises in: a guard reading a closeout and a big reading help
+           side are the same lesson. Its own weeks run T1 to T3, so a tier-2 athlete starts at the
+           front of it rather than being handed a different program. */
+        programIds: ["complete-hooper", "lockdown-defender", "own-the-glass", "think-the-game"],
         skillTargets: ["cross", "pullup_1", "closeout", "reb_pursuit", "floater"],
         areaWeights: { handles: 0.2, shooting: 0.2, defense: 0.2, finishing: 0.15, rebounding: 0.1, athleticism: 0.15 },
       },
       {
         tier: 3,
         label: "Game-speed mastery",
-        programIds: ["first-step-explosion", "step-back-legends", "floor-general"],
+        programIds: ["first-step-explosion", "step-back-legends", "floor-general", "think-the-game"],
         skillTargets: ["step_back", "euro", "recover_xout", "pocket", "hang_hesi_cross"],
         areaWeights: { handles: 0.2, shooting: 0.25, finishing: 0.15, defense: 0.15, passing: 0.15, athleticism: 0.1 },
       },

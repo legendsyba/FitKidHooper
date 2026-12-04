@@ -107,8 +107,59 @@ A third, smaller: a proposal whose best pick is under 1,000 views or 1,000 subsc
   `flab-duck-in` is TIMING the duck-in while the defender is in help - so they belong in the same
   session rather than merged. It is miscategorised as `footwork_lab`.
 
-## What this unlocks
+## CORRECTION: it was already programmable, and the program is built
 
-With three to five of the accepted IQ drills, `basketball_iq` goes from 6 to 9-11 and becomes
-programmable: a 3-week x3 program, the shape `passing-fundamentals` already uses. That is a plan
-for one of the six things the rubric scores, which today has none.
+This document originally ended by saying that three to five of the accepted IQ drills would take
+`basketball_iq` from 6 to 9-11 and make it programmable. **That was wrong, and it was wrong in the
+same way everything else today was wrong: I counted one department and not what was next to it.**
+
+`partner_games` holds seven drills - Partner Passing, Closeout Read, 1v1, Live Box-Out, 2v2, 3v3,
+Rebounding War - and **five of them were in no program at all**, because that category has no entry
+in skillGraph's `CATEGORY_TO_AREA` and so belongs to no department. They are not a separate thing
+from basketball IQ. They are its game-speed half:
+
+| learn the read, alone | make it live, against somebody |
+|---|---|
+| `iq-closeout` Attack the Closeout | `pg-closeout-read` partner closes out, you read it |
+| `iq-shot-drive` Shot or Drive Read | `pg-1v1` read the defender, live |
+| `iq-spacing` + `iq-read-def` | `pg-2v2` space it, cut, read the help |
+| `iq-help-side` Help Side Principles | `pg-3v3` the closest thing to the real game |
+
+That is FKH's own ladder - T1 isolated, T2 on the move, T3 contested with reads - and the partner
+games ARE the T3 of basketball IQ. So the program needed **no new drills at all**: 13 existing
+drills, every one with film and cues.
+
+**`think-the-game` "Think the Game"** is built: 4 weeks x 3, ages 10-17, `[1,2,2,3]`, equipment
+`["basketball","partner"]` (no hoop - none of the 13 drills declares one, and `verify-programs` 2a
+fails a program that lists gear no drill uses). Wired into `BADGES_DEF`, `PROGRAM_KIND`, the
+`complete-player` pathway at tiers 2 AND 3, and the whole `maestro` path in `pathRegistry` -
+Stockton, Nash, CP3, Magic, Brunson - because maestro is the floor-reading archetype and it belongs
+to all five or none. It was added to Nash alone first, which was arbitrary the moment the other
+four were read.
+
+`verify:programs` 32 OK, and **proven to gate it** rather than passing it by exemption: declaring a
+hoop reports "lists hoop but no drill uses it", a made-up drill id reports "drill pg-9v9 not in
+catalog", and removing the badge reports "badge pgm-think-the-game missing from BADGES_DEF".
+`verify:path-gates`, `verify:coach-agent`, `verify:imports`, `verify:regressions` and
+`verify:daily-mission` all OK.
+
+**`RELEASE_ID` is deliberately NOT bumped.** That is the in-app "What's new" sheet, which tells
+every returning athlete there is a new program - a publish, and it goes with the push rather than
+with the commit.
+
+So the 18 candidates above are still worth having, and `passing` (8 drills, five against a wall)
+and `rebounding` (7, all solo) are still the thin departments. They are just no longer what stands
+between basketball IQ and a plan.
+
+## When this ships, Legends needs one line
+
+`scripts/seed/_export-fkh-blocks.mjs` in the legendsyba repo REFUSES a program it has no skill area
+for, rather than guessing - so the next export after this ships will stop and name
+`think-the-game`. That refusal is the feature and is deliberately not pre-empted here: it is how a
+new FKH program announces itself to Legends instead of being filed under whatever its drills happen
+to be. The answer when it asks is:
+
+    "think-the-game": "basketball_iq",
+
+Then `add-fkh-exercise-skills.mjs` and `import-fkh-blocks.mjs`, and a goal about Basketball IQ -
+6 drills and no plan today - has a plan.

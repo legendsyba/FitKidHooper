@@ -8,6 +8,7 @@ export const PROGRAM_KIND = {
   "jump-rope-basics": "strength",
   "jump-rope-speed": "strength",
   "band-strength": "strength",
+  "think-the-game": "skill",
   "guard-handles": "skill",
   "become-shooter": "skill",
   "first-step-explosion": "skill",

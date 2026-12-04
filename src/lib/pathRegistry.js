@@ -46,38 +46,44 @@ export const FAVORITE_PLAYER_REGISTRY = [
     categories: ["handles", "ballhandling", "finishing"],
     label: "Handle & finish",
   },
+  /* THE WHOLE `maestro` PATH GETS `think-the-game` (2026-12-04), not one player in it.
+     Maestro is the floor-reading archetype - Stockton, Nash, CP3, Magic, Brunson, labelled "pure
+     point guard" through "showtime passing" - so the basketball IQ program belongs to all five or
+     to none. It was added to Nash alone first, which was arbitrary the moment the other four were
+     read. Deliberately NOT given to the other paths: Luka is filed here as a step-back archetype,
+     and an IQ program under every path is the answer to everything and so to nothing. */
   {
     keys: ["stockton"],
     primaryPath: "maestro",
-    programs: ["guard-handles", "complete-hooper"],
+    programs: ["guard-handles", "complete-hooper", "think-the-game"],
     categories: ["game_handles", "handles"],
     label: "Pure point guard",
   },
   {
     keys: ["nash", "steve"],
     primaryPath: "maestro",
-    programs: ["guard-handles", "complete-hooper"],
+    programs: ["guard-handles", "complete-hooper", "think-the-game"],
     categories: ["game_handles", "footwork"],
     label: "Floor orchestrator",
   },
   {
     keys: ["paul", "cp3", "chris"],
     primaryPath: "maestro",
-    programs: ["guard-handles", "complete-hooper"],
+    programs: ["guard-handles", "complete-hooper", "think-the-game"],
     categories: ["game_handles", "handles"],
     label: "Point god",
   },
   {
     keys: ["magic", "johnson"],
     primaryPath: "maestro",
-    programs: ["complete-hooper", "guard-handles"],
+    programs: ["complete-hooper", "guard-handles", "think-the-game"],
     categories: ["game_handles", "footwork"],
     label: "Showtime passing",
   },
   {
     keys: ["brunson", "jalen"],
     primaryPath: "maestro",
-    programs: ["guard-handles", "complete-hooper", "become-shooter"],
+    programs: ["guard-handles", "complete-hooper", "become-shooter", "think-the-game"],
     categories: ["footwork", "footwork_lab", "game_handles"],
     label: "Footwork master",
   },

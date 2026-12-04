@@ -4636,6 +4636,48 @@ const PROGRAMS = [
         ]},
     ],
   },
+  /* THE BASKETBALL IQ PROGRAM, built entirely from drills that already existed.
+     Measured 2026-12-04: `basketball_iq` held six drills and NO program, and it is one of only six
+     things the Legends evaluation rubric scores - so a coach asking a child to work on their IQ
+     had drills and nowhere to send them. And `partner_games` held seven drills of which FIVE were
+     in no program at all, because its category has no entry in skillGraph's CATEGORY_TO_AREA and
+     so belongs to no department.
+     The two halves fit one-to-one and that is the whole design: iq-closeout is the closeout read
+     practised alone, pg-closeout-read is a partner actually closing out on you. Learn the read,
+     then make it live. That is FKH's own T1 isolated -> T2 on the move -> T3 contested ladder, and
+     the partner games ARE the T3 of basketball IQ - they were just sitting with no home.
+     No new drills and no new videos: all thirteen have film and cues. */
+  {
+    id:"think-the-game", name:"Think the Game", emoji:"\u{1F9E9}", color:"#d946ef",
+    badgeId:"pgm-think-the-game", duration:4, daysPerWeek:3, ageRange:[10,17], equipment:["basketball","partner"],
+    desc:"The part of the game nobody drills. Learn what to look for - the closeout, the gap, the help defender, where to stand without the ball - then go and read it live against somebody.",
+    weeks:[
+      { week:1, goal:"Know what to look for. The defender tells you which move to make.",
+        sessions:[
+          { day:"Session 1", focus:"Read the Defender",   exercises:["iq-shot-drive","iq-closeout","pg-partner-pass"] },
+          { day:"Session 2", focus:"Space the Floor",     exercises:["iq-spacing","iq-read-def","pg-partner-pass"] },
+          { day:"Session 3", focus:"First Live Reads",    exercises:["iq-closeout","pg-closeout-read","iq-shot-drive"] },
+        ]},
+      { week:2, goal:"The same reads, now against somebody who is trying to stop you.",
+        sessions:[
+          { day:"Session 1", focus:"Closeout, Live",      exercises:["pg-closeout-read","iq-closeout","pg-partner-pass"] },
+          { day:"Session 2", focus:"One on One",          exercises:["pg-1v1","iq-shot-drive","iq-read-def"] },
+          { day:"Session 3", focus:"Help and Recover",    exercises:["iq-help-side","pg-closeout-read","iq-spacing"] },
+        ]},
+      { week:3, goal:"Two players means two decisions. Space it, cut, and see the help.",
+        sessions:[
+          { day:"Session 1", focus:"Spacing in a Game",   exercises:["iq-spacing","pg-2v2","iq-read-def"] },
+          { day:"Session 2", focus:"Help Side, Live",     exercises:["iq-help-side","pg-2v2","pg-boxout-live"] },
+          { day:"Session 3", focus:"Battle for the Ball", exercises:["pg-boxout-live","reb-war","iq-transition"] },
+        ]},
+      { week:4, goal:"Everything at once, at game speed, with nobody telling you what to do.",
+        sessions:[
+          { day:"Session 1", focus:"Transition Reads",    exercises:["iq-transition","pg-2v2","pg-1v1"] },
+          { day:"Session 2", focus:"Three on Three",      exercises:["pg-3v3","iq-spacing","iq-help-side"] },
+          { day:"Session 3", focus:"Just Play",           exercises:["pg-3v3","reb-war","pg-1v1"] },
+        ]},
+    ],
+  },
 ];
 
 /* Development tier per program week — the same T1 Foundation → T2 Application → T3 Game-Speed
@@ -4672,6 +4714,7 @@ const PROGRAM_WEEK_TIERS = {
   "varsity-scorer":       [3, 3, 3],
   "varsity-stopper":      [3, 3, 3],
   "varsity-athlete":      [3, 3, 3],
+  "think-the-game":       [1, 2, 2, 3],
 };
 const TIER_LABELS = { 1: "Foundation", 2: "Application", 3: "Game-Speed" };
 const programWeekTier = (programId, weekNum) => PROGRAM_WEEK_TIERS[programId]?.[weekNum - 1] ?? null;
